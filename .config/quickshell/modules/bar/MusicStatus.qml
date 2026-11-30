@@ -9,7 +9,7 @@ import qs.services
 Item {
     id: musicStatusItem
 
-    visible: MprisController.activePlayer ?? false
+    visible: MprisController.hasActiveSession
 
     implicitWidth: musicRow.implicitWidth
     implicitHeight: musicRow.implicitHeight
@@ -30,15 +30,6 @@ Item {
         id: musicRow
         anchors.centerIn: parent
         spacing: Appearance.margin
-
-        // Text {
-        //     text: ""
-        //     font.family: Icons.font
-        //     font.pixelSize: Appearance.fontSize
-        //     color: Appearance.foreground
-        //     opacity: 0.5
-        //     anchors.verticalCenter: parent.verticalCenter
-        // }
 
         Text {
             text: `${Utils.truncateText(MprisController.activeTrack?.title, 25)} – ${Utils.truncateText(MprisController.activeTrack?.artist, 25)}`

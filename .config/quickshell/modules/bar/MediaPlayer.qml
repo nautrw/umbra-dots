@@ -19,7 +19,7 @@ PopupWindow {
         target: MprisController
 
         function onActivePlayerChanged() {
-            if (MprisController.activePlayer === null) {
+            if (MprisController.activePlayer === null || !MprisController.hasActiveSession) {
                 root.visible = false
             }
         }
@@ -144,8 +144,8 @@ PopupWindow {
 
                     ShellButton {
                         icon: Icons.previous
-                        enabled: MprisController.canGoPrevious;
-                        onClicked: MprisController.previous();
+                        enabled: MprisController.activePlayer?.canGoPrevious ?? false
+                        onClicked: MprisController.activePlayer?.previous()
                     } 
 
                     Item {
@@ -153,8 +153,9 @@ PopupWindow {
                     }
 
                     ShellButton {
-                        icon: MprisController.isPlaying ? Icons.pause : Icons.play
-                        onClicked: MprisController.togglePlaying();
+                        icon: MprisController.activePlayer?.isPlaying ? Icons.pause : Icons.play
+                        enabled: MprisController.activePlayer?.canTogglePlaying ?? false
+                        onClicked: MprisController.activePlayer?.togglePlaying()
                     }
 
                     Item {
@@ -163,8 +164,8 @@ PopupWindow {
 
                     ShellButton {
                         icon: Icons.next
-                        enabled: MprisController.canGoNext;
-                        onClicked: MprisController.next();
+                        enabled: MprisController.activePlayer?.canGoNext ?? false
+                        onClicked: MprisController.activePlayer?.next()
                     }
                 }
             }
