@@ -14,6 +14,7 @@ PopupWindow {
     implicitHeight: 200
     color: "transparent"
     visible: false
+    grabFocus: true // closes when clicked outside of
 
     Connections {
         target: MprisController
