@@ -20,6 +20,7 @@ Item {
     property bool enabled: true
 
     signal clicked()
+    signal wheel(var event)
 
     implicitWidth: textRow.implicitWidth
     implicitHeight: textRow.implicitHeight
@@ -55,9 +56,13 @@ Item {
         cursorShape: Qt.PointingHandCursor
 
         onClicked: {
-            if (root.enabled) {
+            if (root.enabled)
                 root.clicked();
-            }
+        }
+
+        onWheel: (event) => {
+            if (root.enabled)
+                root.wheel(event);
         }
     }
 }
