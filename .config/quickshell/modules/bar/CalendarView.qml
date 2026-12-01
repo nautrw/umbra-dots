@@ -22,21 +22,9 @@ PopupWindow {
     readonly property bool isCurrentMonth: viewMonth === today.getMonth() && viewYear === today.getFullYear()
 
     function shiftMonth(delta) {
-        let m = viewMonth + delta;
-        let y = viewYear;
-
-        while (m < 0) {
-            m += 12;
-            y--;
-        }
-
-        while (m > 11) {
-            m -= 12;
-            y++;
-        }
-
-        viewMonth = m;
-        viewYear = y;
+        const date = new Date(viewYear, viewMonth + delta, 1);
+        viewMonth = date.getMonth();
+        viewYear = date.getFullYear();
     }
 
     anchor {
@@ -86,6 +74,14 @@ PopupWindow {
 
                     ClickableText {
                         text: root.viewYear
+
+                        onClicked: {
+                            viewYear = today.getFullYear();
+                        }
+
+                        onWheel: (event) => {
+                            viewYear += event.angleDelta.y > 0 ? 1 : -1
+                        }
                     }
                 }
 
@@ -126,7 +122,7 @@ PopupWindow {
 
                     implicitWidth: 30
                     implicitHeight: 30
-                    
+
                     Rectangle {
                         anchors.centerIn: parent
                         width: Math.min(parent.width, parent.height)
