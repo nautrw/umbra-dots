@@ -120,7 +120,7 @@ Singleton {
             uniqueId: this.activePlayer?.uniqueId ?? 0,
             artUrl: this.activePlayer?.trackArtUrl ?? "",
             title: this.activePlayer?.trackTitle || "Unknown Title",
-            artist: this.activePlayer?.trackArtist || "Unknown Artist",
+            artist: this.activePlayer?.trackArtist || "Unknown",
             album: this.activePlayer?.trackAlbum || "Unknown Album"
         };
 
