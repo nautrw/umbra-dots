@@ -3,8 +3,8 @@
 # A string of exactly 11 characters, each representing a key.
 # The first 8 will be used to select sub-areas in bisect mode.
 # The last 3 will be used as left, right and middle click respectively.
-# using 12345678 as a placeholder to set B for Left, N for middle, and m for right
-home_row_keys=12345678bmn
+# using 12345678 as a placeholder to set B for Left, N for Right, and M for middle
+home_row_keys=12345678bnm
 
 # Modes (tile, bisect, split or float) to use; will be chained.
 modes=split
