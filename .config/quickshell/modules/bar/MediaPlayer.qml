@@ -47,6 +47,7 @@ PopupWindow {
             // Album artwork
             Item {
                 id: artSection
+                visible: imageEffect.visible
 
                 Layout.preferredWidth: root.implicitHeight - Appearance.margin * 2
                 Layout.preferredHeight: root.implicitHeight - Appearance.margin * 2
@@ -74,6 +75,8 @@ PopupWindow {
                 }
 
                 MultiEffect {
+                    id: imageEffect
+
                     anchors.fill: parent
                     source: artImage
                     maskEnabled: true
