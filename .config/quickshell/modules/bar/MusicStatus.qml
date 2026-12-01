@@ -11,38 +11,15 @@ Item {
 
     visible: MprisController.hasActiveSession
 
-    implicitWidth: musicRow.implicitWidth
-    implicitHeight: musicRow.implicitHeight
+    implicitWidth: text.implicitWidth
+    implicitHeight: text.implicitHeight
 
-    Rectangle {
-        anchors.fill: parent
-        radius: 6
-        color: mouseArea.containsMouse
-            ? Appearance.surfaceHover
-            : "transparent"
-
-        Behavior on color {
-            ColorAnimation { duration: 120 }
-        }
-    }
-
-    Row {
-        id: musicRow
+    ClickableText {
+        id: text
         anchors.centerIn: parent
-        spacing: Appearance.margin
 
-        Text {
-            text: `${Utils.truncateText(MprisController.activeTrack?.title, 25)} – ${Utils.truncateText(MprisController.activeTrack?.artist, 25)}`
-            color: Appearance.muted
-            font.pixelSize: Appearance.fontSize
-        }
-    }
-
-    MouseArea {
-        id: mouseArea
-        anchors.fill: parent
-        hoverEnabled: true
-        cursorShape: Qt.PointingHandCursor
+        text: `${Utils.truncateText(MprisController.activeTrack?.title, 25)} – ${Utils.truncateText(MprisController.activeTrack?.artist, 25)}`
+        fgColor: Appearance.muted
 
         onClicked: PopupManager.toggle(popup)
     }
