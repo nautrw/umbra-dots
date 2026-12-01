@@ -9,8 +9,6 @@ import qs.services
 Item {
     id: root
 
-    visible: MprisController.hasActiveSession
-
     property string text: ""
     property color fgColor: Appearance.foreground
     property int size: Appearance.fontSize

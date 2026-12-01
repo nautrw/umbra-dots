@@ -9,8 +9,6 @@ import qs.services
 Item {
     id: dateViewItem
 
-    visible: MprisController.hasActiveSession
-
     implicitWidth: text.implicitWidth
     implicitHeight: text.implicitHeight
 
