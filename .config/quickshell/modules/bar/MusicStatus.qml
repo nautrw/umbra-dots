@@ -44,7 +44,7 @@ Item {
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
 
-        onClicked: popup.visible = !popup.visible
+        onClicked: PopupManager.toggle(popup)
     }
 
     MediaPlayer {
