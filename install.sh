@@ -15,7 +15,7 @@ install_core() {
         grim slurp wlogout xorg-xwayland swaylock \
         dunst swayidle copyq wtype ttf-roboto \
         ttf-roboto-slab maplemono-nf ttf-phosphor-icons \
-        ttf-nerd-fonts-symbols playerctl || return 1
+        ttf-nerd-fonts-symbols playerctl wl-kbptr || return 1
 
     local configs=(
         mango kitty mangobar rofi wlogout dunst fontconfig
