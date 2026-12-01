@@ -70,9 +70,23 @@ PopupWindow {
                     Layout.fillWidth: true
                 }
 
-                Text {
-                    text: `${Qt.locale().monthName(root.viewMonth)} ${root.viewYear}`
-                    color: Appearance.foreground
+
+                RowLayout {
+                    ClickableText {
+                        text: Qt.locale().monthName(root.viewMonth)
+                        onClicked: {
+                            viewMonth = today.getMonth();
+                            viewYear = today.getFullYear();
+                        }
+
+                        onWheel: (event) => {
+                            root.shiftMonth(event.angleDelta.y > 0 ? -1 : 1)
+                        }
+                    }
+
+                    ClickableText {
+                        text: root.viewYear
+                    }
                 }
 
                 Item {
