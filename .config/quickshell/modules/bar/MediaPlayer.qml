@@ -47,7 +47,7 @@ PopupWindow {
             // Album artwork
             Item {
                 id: artSection
-                visible: imageEffect.visible
+                visible: !!MprisController.activeTrack?.artUrl
 
                 Layout.preferredWidth: root.implicitHeight - Appearance.margin * 2
                 Layout.preferredHeight: root.implicitHeight - Appearance.margin * 2
@@ -65,6 +65,7 @@ PopupWindow {
                     visible: false
                 }
 
+
                 Rectangle {
                     id: artMask
 
@@ -75,8 +76,6 @@ PopupWindow {
                 }
 
                 MultiEffect {
-                    id: imageEffect
-
                     anchors.fill: parent
                     source: artImage
                     maskEnabled: true
@@ -120,7 +119,25 @@ PopupWindow {
                     elide: Text.ElideRight
                 }
 
-                MusicPlayerProgressBar {}
+                ProgressBar {
+                    Layout.fillWidth: true
+                    interactive: MprisController.activePlayer?.canSeek ?? false
+
+                    progress: {
+                        const player = MprisController.activePlayer;
+
+                        return player && player.length > 0
+                            ? player.position / player.length
+                            : 0
+                    }
+
+                    onSeekRequested: (value) => {
+                        const player = MprisController.activePlayer;
+
+                        if (player && player.canSeek)
+                            player.position = value * player.length
+                    }
+                }
 
                 RowLayout {
                     Text {
