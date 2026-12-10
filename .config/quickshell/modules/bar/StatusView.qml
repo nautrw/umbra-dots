@@ -38,7 +38,7 @@ Item {
             }
 
             Text {
-                text: `${Math.round(Audio.value * 100)}`
+                text: `${Math.round(Audio.value * 100)}%`
                 color: Appearance.foreground
                 font.family: Appearance.fontFamily
                 font.pixelSize: Appearance.fontSize

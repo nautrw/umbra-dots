@@ -67,8 +67,8 @@ PopupWindow {
                 }
 
                 Text {
-                    text: `${Math.round(Audio.value * 100)}`
-                    color: Appearance.foreground
+                    text: `${Math.round(Audio.value * 100)}%`
+                    color: Appearance.muted
                     font.family: Appearance.fontFamily
                     font.pixelSize: Appearance.fontSize
                 }
