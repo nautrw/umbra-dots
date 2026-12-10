@@ -90,23 +90,7 @@ Variants {
                     SystemTrayRow {
                     }
 
-                    Text {
-                        text: `${Icons.speakerHigh} ${Math.round(Audio.value * 100)}`
-                        color: Appearance.foreground
-                        font.family: "Phosphor-Bold"
-                        font.pixelSize: Appearance.fontSize
-
-                        WheelHandler {
-                            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-                            onWheel: (event) => {
-                                if (event.angleDelta.y > 0) {
-                                    Audio.incrementVolume()
-                                } else {
-                                    Audio.decrementVolume()
-                                }
-                            }
-                        }
-                    }
+                    StatusView {}
                 }
             }
         }
