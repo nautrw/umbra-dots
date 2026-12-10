@@ -1891,7 +1891,20 @@ exit
 ¯\_(ツ)_/¯ shrug
 ↵ enter key return
 𝕏  twitter x logo
-Ññ enye letter spanish
+Ñ enye letter spanish uppercase
+ñ enye letter spanish lowercase
+Á a with acute uppercase spanish
+á a with acute lowercase spanish
+É e with acute uppercase spanish
+é e with acute lowercase spanish
+Í i with acute uppercase spanish
+í i with acute lowercase spanish
+Ó o with acute uppercase spanish
+ó o with acute lowercase spanish
+Ú u with acute uppercase spanish
+ú u with acute lowercase spanish
+Ü u with diaeresis uppercase spanish
+ü u with diaeresis lowercase spanish
 ¿? question upside down reversed spanish
 Α uppercase alpha greek alphabet science physics math
 Β uppercase beta greek alphabet science physics math
