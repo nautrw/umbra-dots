@@ -18,15 +18,19 @@ Singleton {
     readonly property bool ready: sink?.ready ?? false
     readonly property real value: sink?.audio?.volume ?? 0
 
+    function setVolume(newVolume) {
+        sink.audio.volume = Math.max(0, Math.min(1, newVolume));
+    }
+
     function incrementVolume() {
         const currentVolume = Audio.value;
         const step = currentVolume < 0.1 ? 0.1 : 0.02 || 0.2;
-        Audio.sink.audio.volume = Math.min(1, Audio.sink.audio.volume + step);
+        sink.audio.volume = Math.min(1, Audio.sink.audio.volume + step);
     }
 
     function decrementVolume() {
         const currentVolume = Audio.value;
         const step = currentVolume < 0.1 ? 0.01 : 0.02 || 0.2;
-        Audio.sink.audio.volume -= step;
+        sink.audio.volume -= step;
     }
 }
