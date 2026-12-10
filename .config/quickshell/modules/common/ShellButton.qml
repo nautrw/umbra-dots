@@ -11,7 +11,7 @@ Rectangle {
     property color textColor: Appearance.foreground
     property bool enabled: true
 
-    signal clicked()
+    signal clicked(var event)
 
     radius: Appearance.radius
     color: {
@@ -61,12 +61,12 @@ Rectangle {
 
         anchors.fill: parent
         hoverEnabled: true
+        acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
         cursorShape: root.enabled ? Qt.PointingHandCursor : Qt.ForbiddenCursor
 
-        onClicked: {
-            if (root.enabled) {
-                root.clicked();
-            }
+        onClicked: (event) => {
+            if (root.enabled)
+                root.clicked(event);
         }
     }
 }

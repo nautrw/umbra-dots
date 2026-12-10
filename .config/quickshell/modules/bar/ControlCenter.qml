@@ -35,6 +35,25 @@ PopupWindow {
             spacing: Appearance.margin
 
             RowLayout {
+                Item {
+                    Layout.fillWidth: true
+                }
+
+                ShellButton {
+                    icon: Icons.camera
+                    enabled: true
+
+                    onClicked: (event) => {
+                        PopupManager.close(root)
+
+                        if (event.button === Qt.LeftButton) {
+                            Quickshell.execDetached(["sh", "-c", "grim -g \"$(slurp)\" - | wl-copy"])
+                        } else {
+                            Quickshell.execDetached(["sh", "-c", "grim -g \"$(slurp)\" ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png"])
+                        }
+                    }
+                }
+
                 ShellButton {
                     icon: Icons.lock
                     enabled: true
