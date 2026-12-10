@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
-import QtQuick.Effects
+import Quickshell.Io
 import Quickshell
 import qs.modules.bar
 import qs.modules.common
@@ -33,6 +33,30 @@ PopupWindow {
             anchors.fill: parent
             anchors.margins: Appearance.margin
             spacing: Appearance.margin
+
+            RowLayout {
+                ShellButton {
+                    icon: Icons.lock
+                    enabled: true
+                    onClicked: {
+                        // grabFocus breaks swaylock focus so its necessary to
+                        // close the popup
+                        PopupManager.close(root)
+                        Quickshell.execDetached([
+                            "swaylock"
+                        ])
+                    }
+                }
+
+                ShellButton {
+                    icon: Icons.power
+                    enabled: true
+                    onClicked: {
+                        PopupManager.close(root)
+                        Quickshell.execDetached(["wlogout"])
+                    }
+                }
+            }
 
             RowLayout {
                 Text {

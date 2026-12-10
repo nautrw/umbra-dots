@@ -21,11 +21,11 @@ QtObject {
     readonly property string monocle: ""
 
     // Powermenu
+    readonly property string power: ""
     readonly property string lock: ""
     readonly property string suspend: ""
     readonly property string logout: ""
     readonly property string reboot: ""
-    readonly property string shutdown: ""
 
     // Caret
     readonly property string caretLeft: ""
@@ -144,7 +144,6 @@ QtObject {
 
     // Power-profiles
     readonly property string powerSave: ""
-    readonly property string power: ""
     readonly property string balanced: ""
     readonly property string performance: ""
 
