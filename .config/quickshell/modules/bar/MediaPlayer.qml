@@ -152,7 +152,7 @@ PopupWindow {
                     }
 
                     Text {
-                        text: `-${Utils.formatTime(Math.max(0, MprisController.activePlayer.length - MprisController.activePlayer.position))}`
+                        text: `-${Utils.formatTime(Math.max(0, MprisController.activePlayer?.length - MprisController.activePlayer?.position))}`
                         color: Appearance.muted
                         font.family: Appearance.fontFamily
                         font.pixelSize: Appearance.fontSize - 4
