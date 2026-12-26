@@ -79,17 +79,7 @@ PopupWindow {
 
             RowLayout {
                 Text {
-                    text: {
-                        const value = Math.round(Audio.value * 100);
-
-                        if (50 <= value && value <= 100) {
-                            return Icons.speakerHigh
-                        } else if (1 <= value && value <= 49) {
-                            return Icons.speakerLow
-                        } else if (value === 0) {
-                            return Icons.speakerX
-                        }
-                    }
+                    text: Icons.volumeIcon
                     color: Appearance.foreground
                     font.family: Icons.font
                     font.pixelSize: Appearance.fontSize
@@ -100,7 +90,7 @@ PopupWindow {
                     interactive: true
 
                     progress: {
-                        const value = Math.round(Audio.value * 100);
+                        const value = Math.round(Audio.volume * 100);
                         return value / 100;
                     }
 
@@ -110,7 +100,7 @@ PopupWindow {
                 }
 
                 Text {
-                    text: `${Math.round(Audio.value * 100)}%`
+                    text: `${Math.round(Audio.volume * 100)}%`
                     color: Appearance.muted
                     font.family: Appearance.fontFamily
                     font.pixelSize: Appearance.fontSize

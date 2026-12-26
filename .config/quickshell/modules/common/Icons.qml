@@ -1,6 +1,7 @@
 pragma Singleton
 
 import QtQuick
+import qs.services
 
 QtObject {
     // Icon font
@@ -129,11 +130,23 @@ QtObject {
     readonly property string timer: ""
 
     // Volume
-    readonly property string speakerSlash: ""
-    readonly property string speakerX: ""
-    readonly property string speakerNone: ""
-    readonly property string speakerLow: ""
-    readonly property string speakerHigh: ""
+    readonly property string volumeSlash: ""
+    readonly property string volumeX: ""
+    readonly property string volumeNone: ""
+    readonly property string volumeLow: ""
+    readonly property string volumeHigh: ""
+    readonly property string volumeIcon: {
+        if (Audio.muted)
+            return Icons.volumeSlash
+
+        if (.5 <= Audio.volume && Audio.volume <= 100) {
+            return Icons.volumeHigh
+        } else if (.1 <= Audio.volume && Audio.volume <= .49) {
+            return Icons.volumeLow
+        } else if (Audio.volume === 0) {
+            return Icons.volumeNone
+        }
+    }
 
     readonly property string mic: ""
     readonly property string micSlash: ""
