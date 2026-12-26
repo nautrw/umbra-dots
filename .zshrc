@@ -10,7 +10,7 @@ export PYENV_ROOT="$HOME/.pyenv"
 eval "$(pyenv init - zsh)"
 
 # misc. variables
-export PATH="$PATH:/home/$USER/.local/bin:/home/$USER/.cargo/bin"
+export PATH="$PATH:$HOME/.local/bin:$HOME/.cargo/bin"
 export EDITOR=nvim
 
 # keybinds
@@ -69,3 +69,9 @@ function activate_venv() {
     [[ $d = *\/* ]] || break
   done
 }
+
+# dotnetup: begin
+if [ -x '/home/leo/.dotnetup/dotnetup' ]; then
+    eval "$('/home/leo/.dotnetup/dotnetup' env script --shell zsh --dotnet --dotnetup)"
+fi
+# dotnetup: end
