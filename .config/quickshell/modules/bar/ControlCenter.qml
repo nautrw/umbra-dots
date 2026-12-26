@@ -11,7 +11,7 @@ PopupWindow {
     id: root
 
     implicitWidth: 400
-    implicitHeight: 400
+    implicitHeight: 75
     color: "transparent"
     visible: false
     grabFocus: true
