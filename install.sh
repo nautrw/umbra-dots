@@ -6,7 +6,6 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 sudo_keepalive || exit 1
 
-
 install_core() {
     log_info "Installing core packages..."
 
@@ -50,19 +49,17 @@ install_core() {
     done
 }
 
-
 install_bluetooth() {
     log_info "Installing Bluetooth packages..."
 
     user_ask_exec sudo pacman --noconfirm -S --needed \
         bluez bluez-utils blueman || return 1
 
-    user_ask_exec sudo systemctl enable --now bluetooth.service \
-        || return 1
+    user_ask_exec sudo systemctl enable --now bluetooth.service ||
+        return 1
 
     log_success "Bluetooth and Blueman installed successfully."
 }
-
 
 install_networkmanager() {
     log_info "Installing NetworkManager and applet..."
@@ -72,12 +69,11 @@ install_networkmanager() {
 
     log_info "Enabling NetworkManager service..."
 
-    user_ask_exec sudo systemctl enable --now NetworkManager.service \
-        || return 1
+    user_ask_exec sudo systemctl enable --now NetworkManager.service ||
+        return 1
 
     log_success "NetworkManager and applet installed successfully."
 }
-
 
 install_shell_config() {
     log_info "Installing Zsh and packages..."
@@ -95,12 +91,11 @@ install_shell_config() {
         return 1
     fi
 
-    user_ask_exec cp "$SCRIPT_DIR/.zshrc" "$HOME/.zshrc" \
-        || return 1
+    user_ask_exec cp "$SCRIPT_DIR/.zshrc" "$HOME/.zshrc" ||
+        return 1
 
     log_success "Zsh installed successfully."
 }
-
 
 install_neovim_config() {
     if [[ -e "$HOME/.config/nvim" ]]; then
@@ -134,7 +129,6 @@ install_neovim_config() {
     log_success "Successfully installed Neovim configuration."
 }
 
-
 install_app_theming() {
     log_info "Installing and setting app theming..."
 
@@ -155,16 +149,16 @@ install_app_theming() {
     log_info "Setting GTK apps to Adwaita dark mode..."
 
     user_ask_exec gsettings set \
-        org.gnome.desktop.interface color-scheme 'prefer-dark' \
-        || return 1
+        org.gnome.desktop.interface color-scheme 'prefer-dark' ||
+        return 1
 
     user_ask_exec gsettings set \
-        org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark' \
-        || return 1
+        org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark' ||
+        return 1
 
     user_ask_exec gsettings set \
-        org.gnome.desktop.interface icon-theme 'Adwaita' \
-        || return 1
+        org.gnome.desktop.interface icon-theme 'Adwaita' ||
+        return 1
 
     log_info "Setting Qt app theming to LibAdwaita..."
 
@@ -174,7 +168,7 @@ install_app_theming() {
 
     # Write the Kvantum configuration.
     write_kvantum_config() {
-        cat > "$kvantum_config" <<'EOF'
+        cat >"$kvantum_config" <<'EOF'
 [General]
 theme=KvLibadwaitaDark
 EOF
@@ -192,13 +186,12 @@ EOF
     if ! grep -qxF \
         'export QT_QPA_PLATFORMTHEME=qt6ct' "$HOME/.zprofile"; then
         user_ask_exec bash -c \
-            'printf "%s\n" "export QT_QPA_PLATFORMTHEME=qt6ct" >> "$HOME/.zprofile"' \
-            || return 1
+            'printf "%s\n" "export QT_QPA_PLATFORMTHEME=qt6ct" >> "$HOME/.zprofile"' ||
+            return 1
     fi
 
     log_success "Successfully themed GTK and Qt apps to Adwaita Dark."
 }
-
 
 install_optionals() {
     if ask_confirm \
@@ -255,7 +248,6 @@ install_optionals() {
     fi
 }
 
-
 # Use a subshell to isolate directory changes and local variables.
 install_paru() (
     local tmpdir
@@ -267,19 +259,18 @@ install_paru() (
 
     trap 'rm -rf -- "$tmpdir"' EXIT
 
-    user_ask_exec sudo pacman -S --needed --noconfirm rustup \
-        || return 1
+    user_ask_exec sudo pacman -S --needed --noconfirm rustup ||
+        return 1
 
     user_ask_exec rustup default stable || return 1
 
     user_ask_exec git clone \
-        https://aur.archlinux.org/paru.git "$tmpdir/paru" \
-        || return 1
+        https://aur.archlinux.org/paru.git "$tmpdir/paru" ||
+        return 1
 
     user_ask_exec makepkg -si --noconfirm \
         --dir "$tmpdir/paru" 2>/dev/null
 )
-
 
 install_sddm() {
     if ! ask_confirm "Install SDDM to launch Mango?" y; then
@@ -323,33 +314,33 @@ if ! command_exists paru; then
 fi
 
 case $choice in
-    "1")
-        log_info "You have chosen the full dotfiles option. Proceeding to install..."
-        run_catch_error install_core
-        run_catch_error install_bluetooth
-        run_catch_error install_networkmanager
-        run_catch_error install_shell_config
-        run_catch_error install_neovim_config
-        run_catch_error install_app_theming
-        run_catch_error install_optionals
-        run_catch_error install_sddm
-        ;;
-    "2")
-        log_info "You have chosen the rice & theming option. Proceeding to install..."
-        run_catch_error install_core
-        run_catch_error install_app_theming
-        run_catch_error install_sddm
-        ;;
-    "3")
-        log_info "You have chosen the minimal option. Proceeding to install..."
-        run_catch_error install_shell_config
-        run_catch_error install_neovim_config
-        ;;
-    "4")
-        log_info "You have chosen the Adwaita theming option. Proceeding to install..."
-        run_catch_error install_app_theming
-        ;;
-    *)
-        log_die "Invalid option chosen. Exiting."
-        ;;
+"1")
+    log_info "You have chosen the full dotfiles option. Proceeding to install..."
+    run_catch_error install_core
+    run_catch_error install_bluetooth
+    run_catch_error install_networkmanager
+    run_catch_error install_shell_config
+    run_catch_error install_neovim_config
+    run_catch_error install_app_theming
+    run_catch_error install_optionals
+    run_catch_error install_sddm
+    ;;
+"2")
+    log_info "You have chosen the rice & theming option. Proceeding to install..."
+    run_catch_error install_core
+    run_catch_error install_app_theming
+    run_catch_error install_sddm
+    ;;
+"3")
+    log_info "You have chosen the minimal option. Proceeding to install..."
+    run_catch_error install_shell_config
+    run_catch_error install_neovim_config
+    ;;
+"4")
+    log_info "You have chosen the Adwaita theming option. Proceeding to install..."
+    run_catch_error install_app_theming
+    ;;
+*)
+    log_die "Invalid option chosen. Exiting."
+    ;;
 esac

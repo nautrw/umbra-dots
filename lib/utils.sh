@@ -156,30 +156,30 @@ user_ask_exec() {
         read_fmt "${STYLE_CYAN}Execute? [Y/e/s/a]: ${STYLE_RESET}" choice 1
 
         case $choice in
-            [eE])
-                log_info "Exiting..."
-                exit 0
-                ;;
-            [sS])
-                log_warning "Skipping this command..."
-                execute=false
-                break
-                ;;
-            [aA])
-                if ask_confirm "Are you SURE you want to do this?" \
-                    && ask_confirm "Are you ABSOLUTELY SURE?"; then
-                        ask=false
-                        log_warning "Will not ask to run any commands..."
-                        log_info "Executing command..."
-                else
-                    continue
-                fi
-                break
-                ;;
-            *) # yes
+        [eE])
+            log_info "Exiting..."
+            exit 0
+            ;;
+        [sS])
+            log_warning "Skipping this command..."
+            execute=false
+            break
+            ;;
+        [aA])
+            if ask_confirm "Are you SURE you want to do this?" &&
+                ask_confirm "Are you ABSOLUTELY SURE?"; then
+                ask=false
+                log_warning "Will not ask to run any commands..."
                 log_info "Executing command..."
-                break
-                ;;
+            else
+                continue
+            fi
+            break
+            ;;
+        *) # yes
+            log_info "Executing command..."
+            break
+            ;;
         esac
     done
 
