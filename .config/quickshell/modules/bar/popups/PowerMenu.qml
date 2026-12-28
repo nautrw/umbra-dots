@@ -1,14 +1,16 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Io
 import Quickshell.Wayland
 import qs.modules.common
+import qs.services
 
-Item {
+Variants {
     id: root
 
-    visible: false
+    model: Quickshell.screens
+
+    property bool menuOpen: false
 
     readonly property var actions: [
         { label: "Lock", glyph: Icons.lock, command: ["swaylock"], key: Qt.Key_L},
@@ -20,13 +22,27 @@ Item {
     ]
 
     function executeAction(action) {
-        root.visible = false
+        root.menuOpen = false
 
         if (action.command.length > 0) {
             Qt.callLater(function() {
                 Quickshell.execDetached(action.command)
             })
         }
+    }
+
+    function openMenu() {
+        if (PopupManager.activePopup)
+            PopupManager.close(PopupManager.activePopup)
+
+        root.menuOpen = true
+    }
+
+    function toggleMenu() {
+        if (root.menuOpen)
+            root.menuOpen = false
+        else
+            root.openMenu()
     }
 
     function keyName(key) {
@@ -41,146 +57,121 @@ Item {
         }
     }
 
-    IpcHandler {
-        target: "powerMenu"
+    PanelWindow {
+        required property var modelData
 
-        function toggle(): void {
-            root.visible = !root.visible
+        screen: modelData
+        visible: root.menuOpen
+
+        anchors {
+            top: true
+            bottom: true
+            left: true
+            right: true
         }
 
-        function open(): void {
-            root.visible = true
-        }
+        color: "transparent"
+        exclusiveZone: 0
+        exclusionMode: ExclusionMode.Ignore
+        focusable: true
 
-        function close(): void {
-            root.visible = false
-        }
-    }
+        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
 
-    Variants {
-        model: Quickshell.screens
+        FocusScope {
+            anchors.fill: parent
+            focus: true
 
-        Loader {
-            id: loader
+            Keys.onEscapePressed: root.menuOpen = false
 
-            required property var modelData
+            Rectangle {
+                anchors.fill: parent
+                color: "#B3000000"
 
-            active: root.visible
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: root.menuOpen = false
+                }
+            }
 
-            sourceComponent: PanelWindow {
-                screen: loader.modelData
-
-                anchors {
-                    top: true
-                    bottom: true
-                    left: true
-                    right: true
+            Keys.onPressed: event => {
+                for (let action of root.actions) {
+                    if (event.key === action.key) {
+                        root.executeAction(action)
+                        event.accepted = true
+                        return
+                    }
                 }
 
-                color: "transparent"
-                exclusiveZone: 0
-                exclusionMode: ExclusionMode.Ignore
-                focusable: true
+                event.accepted = false
+            }
 
-                WlrLayershell.layer: WlrLayer.Overlay
-                WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+            GridLayout {
+                anchors.centerIn: parent
+                columns: 3
+                columnSpacing: 12
+                rowSpacing: 12
 
-                FocusScope {
-                    anchors.fill: parent
-                    focus: true
+                Repeater {
+                    model: root.actions
 
-                    Keys.onEscapePressed: root.visible = false
+                    delegate: Rectangle {
+                        id: tile
 
-                    Rectangle {
-                        anchors.fill: parent
-                        color: "#B3000000"
+                        required property var modelData
 
-                        MouseArea {
-                            anchors.fill: parent
-                            onClicked: root.visible = false
-                        }
-                    }
+                        Layout.preferredWidth: 190
+                        Layout.preferredHeight: 165
 
-                    Keys.onPressed: event => {
-                        for (let action of root.actions) {
-                            if (event.key === action.key) {
-                                root.executeAction(action)
-                                event.accepted = true
-                                return
+                        radius: Appearance.radius
+                        color: mouse.containsMouse
+                        ? Appearance.elevatedHover
+                        : Appearance.elevated
+
+                        border.color: Appearance.borderSubtle
+                        border.width: 1
+
+                        Column {
+                            anchors.centerIn: parent
+                            spacing: 8
+
+                            Text {
+                                anchors.horizontalCenter: parent.horizontalCenter
+
+                                text: tile.modelData.glyph
+                                font.pixelSize: 42
+                                font.family: Icons.font
+                                color: Appearance.foreground
+                            }
+
+                            Text {
+                                anchors.horizontalCenter: parent.horizontalCenter
+
+                                text: tile.modelData.label
+                                font.family: Appearance.fontFamily
+                                font.pixelSize: Appearance.fontSize
+                                color: Appearance.foreground
+                            }
+
+                            Text {
+                                anchors.horizontalCenter: parent.horizontalCenter
+
+                                text: root.keyName(tile.modelData.key)
+                                font.family: Appearance.fontFamily
+                                font.pixelSize: Appearance.fontSize - 2
+                                color: Appearance.subtle
                             }
                         }
 
-                        event.accepted = false
-                    }
+                        MouseArea {
+                            id: mouse
 
-                    GridLayout {
-                        anchors.centerIn: parent
-                        columns: 3
-                        columnSpacing: 12
-                        rowSpacing: 12
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
 
-                        Repeater {
-                            model: actions
-
-                            delegate: Rectangle {
-                                id: tile
-
-                                required property var modelData
-
-                                Layout.preferredWidth: 190
-                                Layout.preferredHeight: 165
-
-                                radius: Appearance.radius
-                                color: mouse.containsMouse
-                                ? Appearance.elevatedHover
-                                : Appearance.elevated
-
-                                border.color: Appearance.borderSubtle
-                                border.width: 1
-
-                                Column {
-                                    anchors.centerIn: parent
-                                    spacing: 8
-
-                                    Text {
-                                        anchors.horizontalCenter: parent.horizontalCenter
-
-                                        text: tile.modelData.glyph
-                                        font.pixelSize: 42
-                                        font.family: Icons.font
-                                        color: Appearance.foreground
-                                    }
-
-                                    Text {
-                                        anchors.horizontalCenter: parent.horizontalCenter
-
-                                        text: tile.modelData.label
-                                        font.family: Appearance.fontFamily
-                                        font.pixelSize: Appearance.fontSize
-                                        color: Appearance.foreground
-                                    }
-
-                                    Text {
-                                        anchors.horizontalCenter: parent.horizontalCenter
-
-                                        text: root.keyName(tile.modelData.key)
-                                        font.family: Appearance.fontFamily
-                                        font.pixelSize: Appearance.fontSize - 2
-                                        color: Appearance.subtle
-                                    }
-                                }
-
-                                MouseArea {
-                                    id: mouse
-
-                                    anchors.fill: parent
-                                    hoverEnabled: true
-                                    cursorShape: Qt.PointingHandCursor
-
-                                    onClicked: {
-                                        root.executeAction(tile.modelData)
-                                    }
-                                }
+                            onClicked: {
+                                root.executeAction(tile.modelData)
                             }
                         }
                     }

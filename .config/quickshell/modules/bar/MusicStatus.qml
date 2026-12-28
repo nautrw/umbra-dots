@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import qs.modules.bar.popups
 import qs.modules.common
 import qs.services
@@ -78,11 +79,30 @@ Item {
         }
     }
 
-    Loader {
+    LazyLoader {
         id: playerPopupLoader
 
         active: false
-        sourceComponent: MediaPlayer {}
-        onLoaded: PopupManager.open(item)
+        MediaPlayer {}
+        onActiveChanged: {
+            if (active)
+                PopupManager.open(item)
+        }
+    }
+
+    Connections {
+        target: playerPopupLoader.item
+
+        function onCloseFinished() {
+            Qt.callLater(() => {
+                if (
+                    playerPopupLoader.item &&
+                    !playerPopupLoader.item.popupOpen &&
+                    !playerPopupLoader.item.closing
+                ) {
+                    playerPopupLoader.active = false
+                }
+            })
+        }
     }
 }

@@ -14,6 +14,8 @@ PopupWindow {
     property bool restoringFocus: false
     property int contentHeight: 0
 
+    signal closeFinished()
+
     implicitHeight: contentHeight + Appearance.margin * 2
     height: implicitHeight
     grabFocus: !closing
@@ -60,6 +62,7 @@ PopupWindow {
         exitStarted = false
         restoringFocus = false
         visible = false
+        closeFinished()
     }
 
     onVisibleChanged: {
@@ -88,6 +91,7 @@ PopupWindow {
                         root.visible = false
                         root.closing = false
                         root.exitStarted = false
+                        root.closeFinished()
                     }
                 }
             }

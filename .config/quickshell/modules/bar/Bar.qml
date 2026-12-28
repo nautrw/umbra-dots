@@ -10,7 +10,7 @@ import qs.services
 Variants {
     id: barRoot
 
-    property Item powerMenu
+    property var powerMenu
 
     model: Quickshell.screens
 

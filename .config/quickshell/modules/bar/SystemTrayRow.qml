@@ -16,7 +16,9 @@ Row {
         id: trayBackground
 
         visible: systemTrayRow.expanded || width > 0.5
-        width: systemTrayRow.expanded ? trayItems.implicitWidth + 8 : 0
+        width: systemTrayRow.expanded
+            ? (trayItemsLoader.item?.implicitWidth ?? 0) + 8
+            : 0
         implicitHeight: 26
         height: 26
         clip: true
@@ -30,70 +32,74 @@ Row {
             }
         }
 
-        Row {
-            id: trayItems
+        Loader {
+            id: trayItemsLoader
 
             anchors.centerIn: parent
-            spacing: 4
+            active: systemTrayRow.expanded
 
-            Repeater {
-                model: SystemTray.items
+            sourceComponent: Row {
+                spacing: 4
 
-                delegate: Item {
-                    id: trayItem
+                Repeater {
+                    model: SystemTray.items
 
-                    required property var modelData
-                    property real menuAnchorX: 0
+                    delegate: Item {
+                        id: trayItem
 
-                    implicitWidth: 24
-                    implicitHeight: 26
-                    width: 24
-                    height: 26
+                        required property var modelData
+                        property real menuAnchorX: 0
 
-                    QsMenuAnchor {
-                        id: trayMenu
-
-                        menu: trayItem.modelData.menu
-
-                        anchor {
-                            window: systemTrayRow.panelWindow
-                            rect.x: trayItem.menuAnchorX
-                            rect.y: systemTrayRow.panelWindow.height - 1
-                            rect.width: 1
-                            rect.height: 1
-                            edges: Edges.Bottom
-                            gravity: Edges.Bottom
-                        }
-                    }
-
-                    Image {
-                        anchors.centerIn: parent
-                        source: trayItem.modelData.icon
+                        implicitWidth: 24
+                        implicitHeight: 26
                         width: 24
-                        height: 24
-                        sourceSize.width: 64
-                        sourceSize.height: 64
-                        fillMode: Image.PreserveAspectFit
-                    }
+                        height: 26
 
-                    MouseArea {
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: (mouse) => {
-                            if (mouse.button === Qt.LeftButton && !trayItem.modelData.onlyMenu)
-                                trayItem.modelData.activate();
-                            else if (trayItem.modelData.hasMenu) {
-                                trayItem.menuAnchorX = trayItem.mapToItem(
-                                    systemTrayRow.panelWindow.contentItem,
-                                    0,
-                                    0
-                                ).x + trayItem.width / 2;
-                                if (trayMenu.visible)
-                                    trayMenu.close();
-                                else
-                                    trayMenu.open();
+                        QsMenuAnchor {
+                            id: trayMenu
+
+                            menu: trayItem.modelData.menu
+
+                            anchor {
+                                window: systemTrayRow.panelWindow
+                                rect.x: trayItem.menuAnchorX
+                                rect.y: systemTrayRow.panelWindow.height - 1
+                                rect.width: 1
+                                rect.height: 1
+                                edges: Edges.Bottom
+                                gravity: Edges.Bottom
+                            }
+                        }
+
+                        Image {
+                            anchors.centerIn: parent
+                            source: trayItem.modelData.icon
+                            width: 24
+                            height: 24
+                            sourceSize.width: 64
+                            sourceSize.height: 64
+                            fillMode: Image.PreserveAspectFit
+                        }
+
+                        MouseArea {
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: (mouse) => {
+                                if (mouse.button === Qt.LeftButton && !trayItem.modelData.onlyMenu)
+                                    trayItem.modelData.activate();
+                                else if (trayItem.modelData.hasMenu) {
+                                    trayItem.menuAnchorX = trayItem.mapToItem(
+                                        systemTrayRow.panelWindow.contentItem,
+                                        0,
+                                        0
+                                    ).x + trayItem.width / 2;
+                                    if (trayMenu.visible)
+                                        trayMenu.close();
+                                    else
+                                        trayMenu.open();
+                                }
                             }
                         }
                     }

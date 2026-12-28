@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import qs.modules.bar.popups
 import qs.modules.common
 import qs.services
@@ -21,11 +22,30 @@ Item {
         }
     }
 
-    Loader {
+    LazyLoader {
         id: calendarLoader
 
         active: false
-        sourceComponent: CalendarView {}
-        onLoaded: PopupManager.open(item)
+        CalendarView {}
+        onActiveChanged: {
+            if (active)
+                PopupManager.open(item)
+        }
+    }
+
+    Connections {
+        target: calendarLoader.item
+
+        function onCloseFinished() {
+            Qt.callLater(() => {
+                if (
+                    calendarLoader.item &&
+                    !calendarLoader.item.popupOpen &&
+                    !calendarLoader.item.closing
+                ) {
+                    calendarLoader.active = false
+                }
+            })
+        }
     }
 }

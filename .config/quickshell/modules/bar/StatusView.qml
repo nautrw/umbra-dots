@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
 import qs.modules.bar
 import qs.modules.bar.popups
 import qs.modules.common
@@ -8,7 +9,7 @@ import qs.services
 Item {
     id: root
 
-    property Item powerMenu
+    property var powerMenu
 
     implicitWidth: statusViewClickable.implicitWidth
     implicitHeight: statusViewClickable.implicitHeight
@@ -66,13 +67,32 @@ Item {
         }
     }
 
-    Loader {
+    LazyLoader {
         id: controlCenterLoader
 
         active: false
-        sourceComponent: ControlCenter {
-            onPowerMenuRequested: PopupManager.open(root.powerMenu)
+        ControlCenter {
+            onPowerMenuRequested: root.powerMenu.openMenu()
         }
-        onLoaded: PopupManager.open(item)
+        onActiveChanged: {
+            if (active)
+                PopupManager.open(item)
+        }
+    }
+
+    Connections {
+        target: controlCenterLoader.item
+
+        function onCloseFinished() {
+            Qt.callLater(() => {
+                if (
+                    controlCenterLoader.item &&
+                    !controlCenterLoader.item.popupOpen &&
+                    !controlCenterLoader.item.closing
+                ) {
+                    controlCenterLoader.active = false
+                }
+            })
+        }
     }
 }
