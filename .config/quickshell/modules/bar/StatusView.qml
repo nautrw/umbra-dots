@@ -18,19 +18,30 @@ Item {
 
         RowLayout {
             anchors.centerIn: parent
-            spacing: Appearance.margin / 2
+            spacing: Appearance.margin
 
-            Text {
-                text: Icons.volumeIcon
-                color: Appearance.foreground
-                font.family: Icons.font
-                font.pixelSize: Appearance.fontSize
+            RowLayout {
+                spacing: Appearance.margin / 2
+                
+                Text {
+                    text: Icons.volumeIcon
+                    color: Appearance.foreground
+                    font.family: Icons.font
+                    font.pixelSize: Appearance.fontSize
+                }
+
+                Text {
+                    text: `${Math.round(Audio.volume * 100)}%`
+                    color: Appearance.foreground
+                    font.family: Appearance.fontFamily
+                    font.pixelSize: Appearance.fontSize
+                }
             }
 
             Text {
-                text: `${Math.round(Audio.volume * 100)}%`
+                text: Icons.idleInhibitorIcon
                 color: Appearance.foreground
-                font.family: Appearance.fontFamily
+                font.family: Icons.font
                 font.pixelSize: Appearance.fontSize
             }
         }

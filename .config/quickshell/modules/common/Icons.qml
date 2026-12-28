@@ -4,6 +4,8 @@ import QtQuick
 import qs.services
 
 QtObject {
+    id: root
+
     // Icon font
     readonly property string font: "Phosphor-Bold"
 
@@ -267,6 +269,7 @@ QtObject {
 
     readonly property string eye: ""
     readonly property string eyeSlash: ""
+    readonly property string idleInhibitorIcon: IdleInhibitorControl.enabled ? root.eyeSlash : root.eye
 
     readonly property string x: ""
 

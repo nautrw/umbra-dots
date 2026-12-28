@@ -72,7 +72,7 @@ PopupWindow {
                 }
 
                 ShellButton {
-                    icon: IdleInhibitorControl.enabled ? Icons.eyeSlash : Icons.eye
+                    icon: Icons.idleInhibitorIcon
                     enabled: true
                     tooltip: `Idle inhibitor ${IdleInhibitorControl.enabled ? "enabled" : "disabled"}`
                     onClicked: {
