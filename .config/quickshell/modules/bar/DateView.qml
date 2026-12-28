@@ -4,6 +4,7 @@ import QtQuick.Controls
 import Quickshell
 import qs.modules.bar
 import qs.modules.common
+import qs.modules.bar.popups
 import qs.services
 
 Item {
