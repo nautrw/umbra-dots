@@ -74,10 +74,10 @@ Row {
                         Image {
                             anchors.centerIn: parent
                             source: trayItem.modelData.icon
-                            width: 24
-                            height: 24
-                            sourceSize.width: 64
-                            sourceSize.height: 64
+                            width: 16
+                            height: 16
+                            sourceSize.width: 32
+                            sourceSize.height: 32
                             fillMode: Image.PreserveAspectFit
                         }
 

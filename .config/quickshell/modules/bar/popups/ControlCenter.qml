@@ -10,10 +10,11 @@ import qs.services
 AnimatedPopupWindow {
     id: controlCenterWindow
 
+    signal wifiMenuRequested()
     signal powerMenuRequested()
 
     implicitWidth: 400
-    contentHeight: 75
+    contentHeight: centerColumn.implicitHeight + Appearance.margin * 2
     color: "transparent"
 
     anchor {
@@ -31,6 +32,8 @@ AnimatedPopupWindow {
         border.width: 1
 
         ColumnLayout {
+            id: centerColumn
+
             anchors.fill: parent
             anchors.margins: Appearance.margin
             spacing: Appearance.margin
@@ -87,9 +90,12 @@ AnimatedPopupWindow {
                         powerMenuRequested()
                     }
                 }
+
             }
 
             RowLayout {
+                Layout.fillWidth: true
+
                 Text {
                     text: Icons.volumeIcon
                     color: Appearance.foreground
@@ -107,7 +113,7 @@ AnimatedPopupWindow {
                     }
 
                     onSeekRequested: (value) => {
-                        Audio.setVolume(value);
+                        Audio.setVolume(value)
                     }
                 }
 
@@ -117,7 +123,79 @@ AnimatedPopupWindow {
                     font.family: Appearance.fontFamily
                     font.pixelSize: Appearance.fontSize
                 }
+
             }
+
+Rectangle {
+                id: wifiCard
+
+                Layout.fillWidth: true
+                implicitHeight: 56
+                radius: Appearance.radius
+                color: Network.wifiEnabled ? Appearance.accent : Appearance.backgroundRaised
+                border.color: Network.wifiEnabled ? Appearance.accent : Appearance.borderSubtle
+                border.width: 1
+
+                RowLayout {
+                    anchors.fill: parent
+                    anchors.leftMargin: Appearance.margin
+                    anchors.rightMargin: Appearance.margin
+                    spacing: Appearance.margin
+
+                    Text {
+                        text: Icons.wifiStatusIcon
+                        color: Appearance.accentForeground
+                        font.family: Icons.font
+                        font.pixelSize: Appearance.fontSize
+                    }
+
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 0
+
+                        Text {
+                            text: Network.connectedSsid || "Wi-Fi"
+                            color: Appearance.accentForeground
+                            font.family: Appearance.fontFamily
+                            font.pixelSize: Appearance.fontSize
+                            elide: Text.ElideRight
+                            Layout.fillWidth: true
+                        }
+
+                        Text {
+                            text: Network.connectedSsid ? "Connected" : (Network.wifiEnabled ? "Choose a network" : "Off")
+                            color: Network.wifiEnabled ? Appearance.accentForeground : Appearance.muted
+                            font.family: Appearance.fontFamily
+                            font.pixelSize: Appearance.smallFontSize
+                        }
+                    }
+
+                    Text {
+                        text: Icons.caretRight
+                        color: Network.wifiEnabled ? Appearance.accentForeground : Appearance.muted
+                        font.family: Icons.font
+                        font.pixelSize: Appearance.fontSize
+                    }
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    acceptedButtons: Qt.LeftButton | Qt.RightButton
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: (mouse) => {
+                        if (mouse.button === Qt.RightButton) {
+                            if (!Network.busy)
+                                Network.setWifiEnabled(!Network.wifiEnabled)
+                        } else {
+                            controlCenterWindow.wifiMenuRequested()
+                        }
+                    }
+                }
+            }
+
         }
+
     }
+
 }

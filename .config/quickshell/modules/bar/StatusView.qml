@@ -27,7 +27,7 @@ Item {
 
             RowLayout {
                 spacing: Appearance.margin / 2
-                
+
                 Text {
                     text: Icons.volumeIcon
                     color: Appearance.foreground
@@ -41,6 +41,13 @@ Item {
                     font.family: Appearance.fontFamily
                     font.pixelSize: Appearance.fontSize
                 }
+            }
+
+            Text {
+                text: Icons.wifiStatusIcon
+                color: Appearance.foreground
+                font.family: Icons.font
+                font.pixelSize: Appearance.fontSize
             }
 
             Text {
@@ -72,7 +79,37 @@ Item {
 
         active: false
         ControlCenter {
+            onWifiMenuRequested: {
+                if (controlCenterLoader.active)
+                    PopupManager.close(controlCenterLoader.item, true)
+
+                if (wifiMenuLoader.active)
+                    PopupManager.open(wifiMenuLoader.item)
+                else
+                    wifiMenuLoader.active = true
+            }
             onPowerMenuRequested: root.powerMenu.openMenu()
+        }
+        onActiveChanged: {
+            if (active)
+                PopupManager.open(item)
+        }
+    }
+
+    LazyLoader {
+        id: wifiMenuLoader
+
+        active: false
+        WifiMenu {
+            onBackRequested: {
+                PopupManager.close(wifiMenuLoader.item, true)
+
+                if (controlCenterLoader.active)
+                    PopupManager.open(controlCenterLoader.item)
+                else
+                    controlCenterLoader.active = true
+            }
+            onPasswordRequested: PopupManager.close(wifiMenuLoader.item, true)
         }
         onActiveChanged: {
             if (active)
@@ -91,6 +128,22 @@ Item {
                     !controlCenterLoader.item.closing
                 ) {
                     controlCenterLoader.active = false
+                }
+            })
+        }
+    }
+
+    Connections {
+        target: wifiMenuLoader.item
+
+        function onCloseFinished() {
+            Qt.callLater(() => {
+                if (
+                    wifiMenuLoader.item &&
+                    !wifiMenuLoader.item.popupOpen &&
+                    !wifiMenuLoader.item.closing
+                ) {
+                    wifiMenuLoader.active = false
                 }
             })
         }

@@ -80,11 +80,26 @@ QtObject {
 
     // Wi-Fi
     readonly property string wifiOff: ""
-    readonly property string wifiNone: ""
     readonly property string wifiLow: ""
     readonly property string wifiMedium: ""
     readonly property string wifiHigh: ""
     readonly property string wifiX: ""
+    readonly property string wifiStatusIcon: {
+        if (!Network.connectedSsid)
+            return wifiOff
+
+        if (Network.wifiConnectivity === "none"
+            || Network.wifiConnectivity === "limited"
+            || Network.wifiConnectivity === "portal")
+            return wifiX
+
+        if (Network.connectedSignal < 33)
+            return wifiLow
+        if (Network.connectedSignal < 67)
+            return wifiMedium
+
+        return wifiHigh
+    }
 
     // Bluetooth
     readonly property string bluetooth: ""
