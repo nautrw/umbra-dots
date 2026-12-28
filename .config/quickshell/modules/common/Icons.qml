@@ -268,6 +268,8 @@ QtObject {
     readonly property string eye: ""
     readonly property string eyeSlash: ""
 
+    readonly property string x: ""
+
     // Aliases for missing icons
     readonly property string palette: paintBrush
     readonly property string cornersOut: arrowsOut

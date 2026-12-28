@@ -8,7 +8,9 @@ import qs.modules.common
 import qs.services
 
 PopupWindow {
-    id: root
+    id: controlCenterWindow
+
+    signal powerMenuRequested()
 
     implicitWidth: 400
     implicitHeight: 75
@@ -18,7 +20,7 @@ PopupWindow {
 
     anchor {
         window: panel
-        rect.x: (panel.width - root.width - Appearance.margin)
+        rect.x: (panel.width - controlCenterWindow.width - Appearance.margin)
         rect.y: panel.height + Appearance.margin
     }
 
@@ -42,9 +44,10 @@ PopupWindow {
                 ShellButton {
                     icon: Icons.camera
                     enabled: true
+                    tooltip: "Take a screenshot:\nLeft click jjits to copy\nRight click to save to ~/Pictures/Screenshots"
 
                     onClicked: (event) => {
-                        PopupManager.close(root)
+                        PopupManager.close(controlCenterWindow)
 
                         if (event.button === Qt.LeftButton) {
                             Quickshell.execDetached(["sh", "-c", "grim -g \"$(slurp)\" - | wl-copy"])
@@ -57,10 +60,11 @@ PopupWindow {
                 ShellButton {
                     icon: Icons.lock
                     enabled: true
+                    tooltip: "Lock session"
                     onClicked: {
                         // grabFocus breaks swaylock focus so its necessary to
                         // close the popup
-                        PopupManager.close(root)
+                        PopupManager.close(controlCenterWindow)
                         Quickshell.execDetached([
                             "swaylock"
                         ])
@@ -70,6 +74,7 @@ PopupWindow {
                 ShellButton {
                     icon: IdleInhibitorControl.enabled ? Icons.eyeSlash : Icons.eye
                     enabled: true
+                    tooltip: `Idle inhibitor ${IdleInhibitorControl.enabled ? "enabled" : "disabled"}`
                     onClicked: {
                         IdleInhibitorControl.toggleIdleInhibitor()
                     }
@@ -77,10 +82,10 @@ PopupWindow {
 
                 ShellButton {
                     icon: Icons.power
+                    tooltip: "Show power menu"
                     enabled: true
                     onClicked: {
-                        PopupManager.close(root)
-                        Quickshell.execDetached(["wlogout"])
+                        powerMenuRequested()
                     }
                 }
             }

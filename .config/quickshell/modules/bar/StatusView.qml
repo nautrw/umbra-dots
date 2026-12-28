@@ -48,5 +48,10 @@ Item {
 
     ControlCenter {
         id: popup
+        onPowerMenuRequested: PopupManager.open(powerMenu)
+    }
+
+    PowerMenu {
+        id: powerMenu
     }
 }
