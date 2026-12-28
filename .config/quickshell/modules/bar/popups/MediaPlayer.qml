@@ -55,12 +55,15 @@ AnimatedPopupWindow {
                     id: artImage
 
                     anchors.fill: parent
-                    source: MprisController.activeTrack?.artUrl ?? ""
+                    source: root.visible
+                        ? MprisController.activeTrack?.artUrl ?? ""
+                        : ""
+                    sourceSize.width: 184
+                    sourceSize.height: 184
                     fillMode: Image.PreserveAspectCrop
                     asynchronous: true
                     smooth: true
-                    cache: true
-                    mipmap: true
+                    cache: false
                     visible: false
                 }
 
