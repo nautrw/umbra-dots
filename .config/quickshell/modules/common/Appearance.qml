@@ -50,6 +50,7 @@ Singleton {
     readonly property color purpleBackground: "#301A3A"
 
     readonly property int fontSize: 16
+    readonly property int smallFontSize: 12
     readonly property string fontFamily: "sans"
     readonly property int margin: 8
     readonly property int radius: 8

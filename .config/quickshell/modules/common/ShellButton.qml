@@ -1,10 +1,13 @@
 import QtQuick
+import QtQuick.Controls
 
 Rectangle {
     id: root
 
     property string icon: ""
     property string label: ""
+    property string tooltip: ""
+    property int tooltipDelay: 750
 
     property color bgColor: Appearance.elevated
     property color hoverBgColor: Appearance.elevatedHover
@@ -16,7 +19,7 @@ Rectangle {
     radius: Appearance.radius
     color: {
         if (!enabled)
-            return Appearance.backgroundRaised
+        return Appearance.backgroundRaised
 
         return (mouseArea.containsMouse ? hoverBgColor : bgColor)
     }
@@ -66,7 +69,30 @@ Rectangle {
 
         onClicked: (event) => {
             if (root.enabled)
-                root.clicked(event);
+            root.clicked(event);
+        }
+
+        ToolTip {
+            visible: mouseArea.containsMouse && root.tooltip !== ""
+            text: root.tooltip
+            delay: root.tooltipDelay
+
+
+            contentItem: Text {
+                text: root.tooltip
+                font.family: Appearance.fontFamily
+                font.pixelSize: Appearance.smallFontSize
+                color: Appearance.foreground
+            }
+
+            background: Rectangle {
+                color: Appearance.backgroundRaised
+                border.color: Appearance.borderSubtle
+                border.width: 1
+                radius: Appearance.radius
+            }
+
+            padding: Appearance.margin
         }
     }
 }
