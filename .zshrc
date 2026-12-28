@@ -71,7 +71,7 @@ function activate_venv() {
 }
 
 # dotnetup: begin
-if [ -x '/home/leo/.dotnetup/dotnetup' ]; then
-    eval "$('/home/leo/.dotnetup/dotnetup' env script --shell zsh --dotnet --dotnetup)"
-fi
+# if [ -x '/home/leo/.dotnetup/dotnetup' ]; then
+#     eval "$('/home/leo/.dotnetup/dotnetup' env script --shell zsh --dotnet --dotnetup)"
+# fi
 # dotnetup: end
