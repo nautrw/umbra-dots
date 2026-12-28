@@ -182,7 +182,6 @@ QtObject {
     readonly property string copy: ""
     readonly property string image: ""
     readonly property string broom: ""
-    readonly property string xeyes: ""
     readonly property string seal: ""
     readonly property string info: ""
     readonly property string help: ""
@@ -265,6 +264,9 @@ QtObject {
     readonly property string google: ""
 
     readonly property string puzzlePiece: ""
+
+    readonly property string eye: ""
+    readonly property string eyeSlash: ""
 
     // Aliases for missing icons
     readonly property string palette: paintBrush

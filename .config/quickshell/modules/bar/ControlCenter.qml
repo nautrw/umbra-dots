@@ -68,6 +68,14 @@ PopupWindow {
                 }
 
                 ShellButton {
+                    icon: IdleInhibitorControl.enabled ? Icons.eyeSlash : Icons.eye
+                    enabled: true
+                    onClicked: {
+                        IdleInhibitorControl.toggleIdleInhibitor()
+                    }
+                }
+
+                ShellButton {
                     icon: Icons.power
                     enabled: true
                     onClicked: {

@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Wayland
 import Quickshell.Services.SystemTray
 import qs.modules.bar
 import qs.modules.common
@@ -13,6 +14,11 @@ Variants {
         id: panel
 
         required property var modelData
+
+        IdleInhibitor { 
+            window: panel
+            enabled: IdleInhibitorControl.enabled
+        }
 
         screen: modelData
         implicitHeight: 26
