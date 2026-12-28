@@ -25,7 +25,7 @@ Item {
         spacing: Appearance.margin / 2
 
         Item {
-            implicitWidth: 10
+            implicitWidth: 13
             implicitHeight: 14
             anchors.verticalCenter: parent.verticalCenter
 
@@ -34,19 +34,32 @@ Item {
                 spacing: 2
 
                 Repeater {
-                    model: [musicStatusItem.levelOne, musicStatusItem.levelTwo, musicStatusItem.levelThree]
+                    model: [
+                        musicStatusItem.levelOne,
+                        musicStatusItem.levelTwo,
+                        musicStatusItem.levelThree
+                    ]
 
-                    delegate: Rectangle {
+                    delegate: Item {
+                        id: bar
+
                         required property real modelData
 
-                        width: 2
-                        height: modelData
-                        radius: 1
-                        color: Appearance.muted
-                        anchors.bottom: parent.bottom
+                        width: 3
+                        height: 14
 
-                        Behavior on height {
-                            NumberAnimation { duration: 120 }
+                        Rectangle {
+                            anchors.bottom: parent.bottom
+                            anchors.horizontalCenter: parent.horizontalCenter
+
+                            width: 3
+                            height: bar.modelData
+                            radius: 1.5
+                            color: Appearance.muted
+
+                            Behavior on height {
+                                NumberAnimation { duration: 120 }
+                            }
                         }
                     }
                 }
