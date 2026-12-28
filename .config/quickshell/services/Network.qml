@@ -21,6 +21,7 @@ Singleton {
     property bool scanning: networkListProc.running
     property bool busy: commandProc.running
     property bool refreshPending: false
+    property bool pendingNetworkListUpdate: false
     property string pendingPassword: ""
     property string pendingSsid: ""
     property bool passwordPromptRunning: passwordPromptProc.running
@@ -123,10 +124,12 @@ Singleton {
         }
 
         if (networkListProc.running) {
+            pendingNetworkListUpdate = true;
             pendingRescan = pendingRescan || rescan;
             return ;
         }
 
+        pendingNetworkListUpdate = false;
         pendingRescan = false;
         networkListProc.command = ["nmcli", "-t", "--escape", "yes", "-f", "IN-USE,SSID,SIGNAL,SECURITY", "device", "wifi", "list", "--rescan", rescan ? "yes" : "no"];
         networkListProc.running = true;
@@ -173,6 +176,21 @@ Singleton {
 
         error = "";
         commandProc.command = ["nmcli", "connection", "delete", "uuid", saved.uuid];
+        commandProc.running = true;
+    }
+
+    function disconnectNetwork(ssid) {
+        if (commandProc.running || !wifiEnabled || !ssid)
+            return ;
+
+        const saved = savedConnections.find((connection) => connection.ssid === ssid);
+        if (!saved) {
+            error = "Could not find the saved Wi-Fi profile to disconnect.";
+            return ;
+        }
+
+        error = "";
+        commandProc.command = ["nmcli", "connection", "down", "uuid", saved.uuid];
         commandProc.running = true;
     }
 
@@ -370,6 +388,13 @@ Singleton {
                 root.connectedSsid = active ? active.ssid : "";
             } else if (!root.error) {
                 root.error = "Could not scan for Wi-Fi networks.";
+            }
+
+            if (root.pendingNetworkListUpdate) {
+                const rescan = root.pendingRescan;
+                root.pendingNetworkListUpdate = false;
+                root.pendingRescan = false;
+                Qt.callLater(() => root.updateNetworkList(rescan));
             }
         }
 

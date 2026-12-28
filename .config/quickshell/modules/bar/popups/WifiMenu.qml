@@ -167,11 +167,17 @@ AnimatedPopupWindow {
                             anchors.fill: parent
                             enabled: Network.wifiEnabled && !Network.busy && !Network.passwordPromptRunning
                             hoverEnabled: true
-                            acceptedButtons: Qt.LeftButton | Qt.MiddleButton
+                            acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
                             cursorShape: enabled
                                 ? containsMouse ? Qt.PointingHandCursor : Qt.ArrowCursor
                                 : Qt.ForbiddenCursor
                             onClicked: (mouse) => {
+                                if (mouse.button === Qt.RightButton) {
+                                    if (modelData.active)
+                                        Network.disconnectNetwork(modelData.ssid)
+                                    return
+                                }
+
                                 if (mouse.button === Qt.MiddleButton) {
                                     Network.forgetConnection(modelData.ssid)
                                     return
