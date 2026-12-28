@@ -14,6 +14,7 @@ PopupWindow {
 
     implicitWidth: 400
     implicitHeight: 75
+    height: implicitHeight + Appearance.margin
     color: "transparent"
     visible: false
     grabFocus: true
@@ -21,15 +22,24 @@ PopupWindow {
     anchor {
         window: panel
         rect.x: (panel.width - controlCenterWindow.width - Appearance.margin)
-        rect.y: panel.height + Appearance.margin
+        rect.y: panel.height
     }
 
     Rectangle {
-        anchors.fill: parent
+        width: parent.width
+        height: controlCenterWindow.implicitHeight
+        y: controlCenterWindow.visible ? Appearance.margin : -height
         radius: Appearance.radius
         color: Appearance.background
         border.color: Appearance.borderSubtle
         border.width: 1
+
+        Behavior on y {
+            NumberAnimation {
+                duration: Appearance.transitionDuration
+                easing.type: Easing.OutCubic
+            }
+        }
 
         ColumnLayout {
             anchors.fill: parent

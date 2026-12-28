@@ -54,4 +54,6 @@ Singleton {
     readonly property string fontFamily: "sans"
     readonly property int margin: 8
     readonly property int radius: 8
+
+    readonly property int transitionDuration: 200
 }

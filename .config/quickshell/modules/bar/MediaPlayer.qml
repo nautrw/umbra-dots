@@ -29,15 +29,25 @@ PopupWindow {
     anchor {
         window: panel
         rect.x: (panel.width / 2) - (root.width / 2)
-        rect.y: panel.height + Appearance.margin
+        rect.y: panel.height
     }
 
     Rectangle {
-        anchors.fill: parent
+        width: parent.width
+        height: parent.height
+        y: root.visible ? Appearance.margin : -height
+
         radius: Appearance.radius
         color: Appearance.background
         border.color: Appearance.borderSubtle
         border.width: 1
+
+        Behavior on y {
+            NumberAnimation {
+                duration: Appearance.transitionDuration
+                easing.type: Easing.OutCubic
+            }
+        }
 
         RowLayout {
             anchors.fill: parent
