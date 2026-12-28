@@ -97,8 +97,7 @@ Item {
             Qt.callLater(() => {
                 if (
                     playerPopupLoader.item &&
-                    !playerPopupLoader.item.popupOpen &&
-                    !playerPopupLoader.item.closing
+                    !playerPopupLoader.item.popupOpen
                 ) {
                     playerPopupLoader.active = false
                 }

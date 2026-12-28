@@ -20,8 +20,8 @@ Singleton {
     function close(popup, immediate = false) {
         if (immediate && typeof popup.closeImmediately === "function")
             popup.closeImmediately()
-        else if (!immediate && typeof popup.closeWithTransition === "function")
-            popup.closeWithTransition()
+        else if (!immediate && typeof popup.closePopup === "function")
+            popup.closePopup()
         else
             popup.visible = false
 

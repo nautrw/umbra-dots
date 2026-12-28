@@ -124,8 +124,7 @@ Item {
             Qt.callLater(() => {
                 if (
                     controlCenterLoader.item &&
-                    !controlCenterLoader.item.popupOpen &&
-                    !controlCenterLoader.item.closing
+                    !controlCenterLoader.item.popupOpen
                 ) {
                     controlCenterLoader.active = false
                 }
@@ -140,8 +139,7 @@ Item {
             Qt.callLater(() => {
                 if (
                     wifiMenuLoader.item &&
-                    !wifiMenuLoader.item.popupOpen &&
-                    !wifiMenuLoader.item.closing
+                    !wifiMenuLoader.item.popupOpen
                 ) {
                     wifiMenuLoader.active = false
                 }

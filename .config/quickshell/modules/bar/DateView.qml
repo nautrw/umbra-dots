@@ -40,8 +40,7 @@ Item {
             Qt.callLater(() => {
                 if (
                     calendarLoader.item &&
-                    !calendarLoader.item.popupOpen &&
-                    !calendarLoader.item.closing
+                    !calendarLoader.item.popupOpen
                 ) {
                     calendarLoader.active = false
                 }
