@@ -8,14 +8,19 @@ import qs.services
 Item {
     id: root
 
+    property Item powerMenu
+
     implicitWidth: statusViewClickable.implicitWidth
     implicitHeight: statusViewClickable.implicitHeight
 
     Clickable {
         id: statusViewClickable
         anchors.centerIn: parent
+        implicitWidth: statusContent.implicitWidth
+        implicitHeight: statusContent.implicitHeight
 
         RowLayout {
+            id: statusContent
             anchors.centerIn: parent
             spacing: Appearance.margin
 
@@ -66,12 +71,8 @@ Item {
 
         active: false
         sourceComponent: ControlCenter {
-            onPowerMenuRequested: PopupManager.open(powerMenu)
+            onPowerMenuRequested: PopupManager.open(root.powerMenu)
         }
         onLoaded: PopupManager.open(item)
-    }
-
-    PowerMenu {
-        id: powerMenu
     }
 }

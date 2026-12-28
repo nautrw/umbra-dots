@@ -8,6 +8,10 @@ import qs.modules.common
 import qs.services
 
 Variants {
+    id: barRoot
+
+    property Item powerMenu
+
     model: Quickshell.screens
 
     PanelWindow {
@@ -91,7 +95,9 @@ Variants {
                         panelWindow: panel
                     }
 
-                    StatusView {}
+                    StatusView {
+                        powerMenu: barRoot.powerMenu
+                    }
                 }
             }
         }
