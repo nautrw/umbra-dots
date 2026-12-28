@@ -2,19 +2,16 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Effects
-import Quickshell
 import qs.modules.bar
 import qs.modules.common
 import qs.services
 
-PopupWindow {
+AnimatedPopupWindow {
     id: root
 
     implicitWidth: 300
-    implicitHeight: 300
+    contentHeight: 300
     color: "transparent"
-    visible: false
-    grabFocus: true
 
     readonly property var today: SystemInfo.currentTime
     property int viewMonth: new Date().getMonth()
@@ -36,19 +33,11 @@ PopupWindow {
     Rectangle {
         width: parent.width
         height: parent.height
-        y: root.visible ? Appearance.margin : -height
 
         radius: Appearance.radius
         color: Appearance.background
         border.color: Appearance.borderSubtle
         border.width: 1
-
-        Behavior on y {
-            NumberAnimation {
-                duration: Appearance.transitionDuration
-                easing.type: Easing.OutCubic
-            }
-        }
 
         ColumnLayout {
             id: mainColumn

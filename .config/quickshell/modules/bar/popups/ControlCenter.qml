@@ -7,17 +7,14 @@ import qs.modules.bar
 import qs.modules.common
 import qs.services
 
-PopupWindow {
+AnimatedPopupWindow {
     id: controlCenterWindow
 
     signal powerMenuRequested()
 
     implicitWidth: 400
-    implicitHeight: 75
-    height: implicitHeight + Appearance.margin
+    contentHeight: 75
     color: "transparent"
-    visible: false
-    grabFocus: true
 
     anchor {
         window: panel
@@ -27,19 +24,11 @@ PopupWindow {
 
     Rectangle {
         width: parent.width
-        height: controlCenterWindow.implicitHeight
-        y: controlCenterWindow.visible ? Appearance.margin : -height
+        height: controlCenterWindow.contentHeight
         radius: Appearance.radius
         color: Appearance.background
         border.color: Appearance.borderSubtle
         border.width: 1
-
-        Behavior on y {
-            NumberAnimation {
-                duration: Appearance.transitionDuration
-                easing.type: Easing.OutCubic
-            }
-        }
 
         ColumnLayout {
             anchors.fill: parent
@@ -74,7 +63,7 @@ PopupWindow {
                     onClicked: {
                         // grabFocus breaks swaylock focus so its necessary to
                         // close the popup
-                        PopupManager.close(controlCenterWindow)
+                        PopupManager.close(controlCenterWindow, true)
                         Quickshell.execDetached([
                             "swaylock"
                         ])

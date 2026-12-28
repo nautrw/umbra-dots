@@ -2,26 +2,23 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Effects
-import Quickshell
 import qs.modules.bar
 import qs.modules.common
 import qs.services
 
-PopupWindow {
+AnimatedPopupWindow {
     id: root
 
     implicitWidth: 400
-    implicitHeight: 200
+    contentHeight: 200
     color: "transparent"
-    visible: false
-    grabFocus: true // closes when clicked outside of
 
     Connections {
         target: MprisController
 
         function onActivePlayerChanged() {
             if (MprisController.activePlayer === null || !MprisController.hasActiveSession) {
-                root.visible = false
+                PopupManager.close(root)
             }
         }
     }
@@ -35,19 +32,11 @@ PopupWindow {
     Rectangle {
         width: parent.width
         height: parent.height
-        y: root.visible ? Appearance.margin : -height
 
         radius: Appearance.radius
         color: Appearance.background
         border.color: Appearance.borderSubtle
         border.width: 1
-
-        Behavior on y {
-            NumberAnimation {
-                duration: Appearance.transitionDuration
-                easing.type: Easing.OutCubic
-            }
-        }
 
         RowLayout {
             anchors.fill: parent
@@ -59,8 +48,8 @@ PopupWindow {
                 id: artSection
                 visible: !!MprisController.activeTrack?.artUrl
 
-                Layout.preferredWidth: root.implicitHeight - Appearance.margin * 2
-                Layout.preferredHeight: root.implicitHeight - Appearance.margin * 2
+                Layout.preferredWidth: root.contentHeight - Appearance.margin * 2
+                Layout.preferredHeight: root.contentHeight - Appearance.margin * 2
 
                 Image {
                     id: artImage
