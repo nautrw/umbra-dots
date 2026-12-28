@@ -1,7 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
-import Quickshell
 import qs.modules.bar
 import qs.modules.bar.popups
 import qs.modules.common
@@ -55,12 +53,22 @@ Item {
             }
         }
 
-        onClicked: PopupManager.toggle(popup)
+        onClicked: {
+            if (controlCenterLoader.active)
+                PopupManager.toggle(controlCenterLoader.item)
+            else
+                controlCenterLoader.active = true
+        }
     }
 
-    ControlCenter {
-        id: popup
-        onPowerMenuRequested: PopupManager.open(powerMenu)
+    Loader {
+        id: controlCenterLoader
+
+        active: false
+        sourceComponent: ControlCenter {
+            onPowerMenuRequested: PopupManager.open(powerMenu)
+        }
+        onLoaded: PopupManager.open(item)
     }
 
     PowerMenu {

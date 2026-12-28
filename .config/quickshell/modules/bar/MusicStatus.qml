@@ -1,8 +1,4 @@
 import QtQuick
-import QtQuick.Layouts
-import QtQuick.Controls
-import Quickshell
-import qs.modules.bar
 import qs.modules.bar.popups
 import qs.modules.common
 import qs.services
@@ -11,10 +7,6 @@ Item {
     id: musicStatusItem
 
     visible: MprisController.hasActiveSession
-
-    property real levelOne: 3
-    property real levelTwo: 3
-    property real levelThree: 3
 
     implicitWidth: content.implicitWidth
     implicitHeight: content.implicitHeight
@@ -33,34 +25,39 @@ Item {
                 anchors.fill: parent
                 spacing: 2
 
-                Repeater {
-                    model: [
-                        musicStatusItem.levelOne,
-                        musicStatusItem.levelTwo,
-                        musicStatusItem.levelThree
-                    ]
+                Rectangle {
+                    width: 3
+                    height: MprisController.visualizerLevelOne
+                    anchors.bottom: parent.bottom
+                    radius: 1.5
+                    color: Appearance.muted
 
-                    delegate: Item {
-                        id: bar
+                    Behavior on height {
+                        NumberAnimation { duration: 120 }
+                    }
+                }
 
-                        required property real modelData
+                Rectangle {
+                    width: 3
+                    height: MprisController.visualizerLevelTwo
+                    anchors.bottom: parent.bottom
+                    radius: 1.5
+                    color: Appearance.muted
 
-                        width: 3
-                        height: 14
+                    Behavior on height {
+                        NumberAnimation { duration: 120 }
+                    }
+                }
 
-                        Rectangle {
-                            anchors.bottom: parent.bottom
-                            anchors.horizontalCenter: parent.horizontalCenter
+                Rectangle {
+                    width: 3
+                    height: MprisController.visualizerLevelThree
+                    anchors.bottom: parent.bottom
+                    radius: 1.5
+                    color: Appearance.muted
 
-                            width: 3
-                            height: bar.modelData
-                            radius: 1.5
-                            color: Appearance.muted
-
-                            Behavior on height {
-                                NumberAnimation { duration: 120 }
-                            }
-                        }
+                    Behavior on height {
+                        NumberAnimation { duration: 120 }
                     }
                 }
             }
@@ -72,36 +69,20 @@ Item {
             text: `${Utils.truncateText(MprisController.activeTrack?.title, 25)} – ${Utils.truncateText(MprisController.activeTrack?.artist, 25)}`
             fgColor: Appearance.muted
 
-            onClicked: PopupManager.toggle(popup)
-        }
-    }
-
-    Timer {
-        interval: 130
-        repeat: true
-        running: MprisController.isPlaying
-        triggeredOnStart: true
-
-        onTriggered: {
-            musicStatusItem.levelOne = 3 + Math.random() * 10
-            musicStatusItem.levelTwo = 3 + Math.random() * 10
-            musicStatusItem.levelThree = 3 + Math.random() * 10
-        }
-    }
-
-    Connections {
-        target: MprisController
-
-        function onIsPlayingChanged() {
-            if (!MprisController.isPlaying) {
-                musicStatusItem.levelOne = 3
-                musicStatusItem.levelTwo = 3
-                musicStatusItem.levelThree = 3
+            onClicked: {
+                if (playerPopupLoader.active)
+                    PopupManager.toggle(playerPopupLoader.item)
+                else
+                    playerPopupLoader.active = true
             }
         }
     }
 
-    MediaPlayer {
-        id: popup
-    } 
+    Loader {
+        id: playerPopupLoader
+
+        active: false
+        sourceComponent: MediaPlayer {}
+        onLoaded: PopupManager.open(item)
+    }
 }

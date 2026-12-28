@@ -31,12 +31,6 @@ Variants {
             right: true
         }
 
-        SystemClock {
-            id: clock
-
-            precision: SystemClock.Seconds
-        }
-
         RowLayout {
             anchors.fill: parent
             spacing: 0
@@ -94,6 +88,7 @@ Variants {
                     anchors.rightMargin: Appearance.margin
 
                     SystemTrayRow {
+                        panelWindow: panel
                     }
 
                     StatusView {}

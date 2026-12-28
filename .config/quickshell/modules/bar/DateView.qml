@@ -1,10 +1,6 @@
 import QtQuick
-import QtQuick.Layouts
-import QtQuick.Controls
-import Quickshell
-import qs.modules.bar
-import qs.modules.common
 import qs.modules.bar.popups
+import qs.modules.common
 import qs.services
 
 Item {
@@ -16,11 +12,20 @@ Item {
     ClickableText {
         id: text
         anchors.centerIn: parent
-        text: `${Qt.formatDateTime(clock.date, "ddd MMM d hh:mm")}`
-        onClicked: PopupManager.toggle(popup)
+        text: `${Qt.formatDateTime(SystemInfo.currentTime, "ddd MMM d hh:mm")}`
+        onClicked: {
+            if (calendarLoader.active)
+                PopupManager.toggle(calendarLoader.item)
+            else
+                calendarLoader.active = true
+        }
     }
 
-    CalendarView {
-        id: popup
-    } 
+    Loader {
+        id: calendarLoader
+
+        active: false
+        sourceComponent: CalendarView {}
+        onLoaded: PopupManager.open(item)
+    }
 }

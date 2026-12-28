@@ -17,6 +17,9 @@ Singleton {
 
     property bool __reverse: false
     property var activeTrack
+    property real visualizerLevelOne: 3
+    property real visualizerLevelTwo: 3
+    property real visualizerLevelThree: 3
 
     // A player is valid when playing or paused.
     readonly property bool hasActiveSession:
@@ -89,6 +92,27 @@ Singleton {
         onTriggered: {
             if (root.activePlayer)
                 root.activePlayer.positionChanged();
+        }
+    }
+
+    Timer {
+        running: root.isPlaying
+        interval: 130
+        repeat: true
+        triggeredOnStart: true
+
+        onRunningChanged: {
+            if (!running) {
+                root.visualizerLevelOne = 3
+                root.visualizerLevelTwo = 3
+                root.visualizerLevelThree = 3
+            }
+        }
+
+        onTriggered: {
+            root.visualizerLevelOne = 3 + Math.random() * 10
+            root.visualizerLevelTwo = 3 + Math.random() * 10
+            root.visualizerLevelThree = 3 + Math.random() * 10
         }
     }
 
