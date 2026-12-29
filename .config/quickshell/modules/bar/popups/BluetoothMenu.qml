@@ -88,7 +88,6 @@ AnimatedPopupWindow {
                 }
 
                 ColumnLayout {
-                    Layout.fillWidth: true
                     spacing: 0
 
                     Text {
@@ -105,6 +104,10 @@ AnimatedPopupWindow {
                         font.family: Appearance.fontFamily
                         font.pixelSize: Appearance.smallFontSize
                     }
+                }
+
+                Item {
+                    Layout.fillWidth: true
                 }
 
                 ShellButton {
