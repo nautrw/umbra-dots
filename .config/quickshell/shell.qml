@@ -10,6 +10,8 @@ ShellRoot {
         powerMenu: globalPowerMenu
     }
 
+    PopupDismissLayer {}
+
     PowerMenu {
         id: globalPowerMenu
     }

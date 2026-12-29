@@ -15,7 +15,7 @@ PopupWindow {
 
     implicitHeight: contentHeight + Appearance.margin * 2
     height: implicitHeight
-    grabFocus: true
+    grabFocus: false
     visible: false
 
     function openWithTransition() {
