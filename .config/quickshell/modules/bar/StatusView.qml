@@ -51,6 +51,14 @@ Item {
             }
 
             Text {
+                text: Icons.bluetoothStatusIcon
+                color: Appearance.foreground
+                font.family: Icons.font
+                font.pixelSize: Appearance.fontSize
+                visible: Bluetooth.connectedDevices.length > 0
+            }
+
+            Text {
                 text: Icons.idleInhibitorIcon
                 color: Appearance.foreground
                 font.family: Icons.font
@@ -88,6 +96,15 @@ Item {
                 else
                     wifiMenuLoader.active = true
             }
+            onBluetoothMenuRequested: {
+                if (controlCenterLoader.active)
+                    PopupManager.close(controlCenterLoader.item, true)
+
+                if (bluetoothMenuLoader.active)
+                    PopupManager.open(bluetoothMenuLoader.item)
+                else
+                    bluetoothMenuLoader.active = true
+            }
             onPowerMenuRequested: root.powerMenu.openMenu()
         }
         onActiveChanged: {
@@ -110,6 +127,26 @@ Item {
                     controlCenterLoader.active = true
             }
             onPasswordRequested: PopupManager.close(wifiMenuLoader.item, true)
+        }
+        onActiveChanged: {
+            if (active)
+                PopupManager.open(item)
+        }
+    }
+
+    LazyLoader {
+        id: bluetoothMenuLoader
+
+        active: false
+        BluetoothMenu {
+            onBackRequested: {
+                PopupManager.close(bluetoothMenuLoader.item, true)
+
+                if (controlCenterLoader.active)
+                    PopupManager.open(controlCenterLoader.item)
+                else
+                    controlCenterLoader.active = true
+            }
         }
         onActiveChanged: {
             if (active)
@@ -142,6 +179,21 @@ Item {
                     !wifiMenuLoader.item.popupOpen
                 ) {
                     wifiMenuLoader.active = false
+                }
+            })
+        }
+    }
+
+    Connections {
+        target: bluetoothMenuLoader.item
+
+        function onCloseFinished() {
+            Qt.callLater(() => {
+                if (
+                    bluetoothMenuLoader.item &&
+                    !bluetoothMenuLoader.item.popupOpen
+                ) {
+                    bluetoothMenuLoader.active = false
                 }
             })
         }

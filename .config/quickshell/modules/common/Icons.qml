@@ -106,6 +106,13 @@ QtObject {
     readonly property string bluetoothConnected: ""
     readonly property string bluetoothOff: ""
     readonly property string bluetoothX: ""
+    readonly property string bluetoothStatusIcon: {
+        if (!Bluetooth.available)
+            return bluetoothX
+        if (!Bluetooth.enabled)
+            return bluetoothOff
+        return Bluetooth.connectedDevices.length > 0 ? bluetoothConnected : bluetooth
+    }
 
     // Other Toggles
     readonly property string nightLight: ""

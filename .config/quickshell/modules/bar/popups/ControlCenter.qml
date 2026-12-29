@@ -11,6 +11,7 @@ AnimatedPopupWindow {
     id: controlCenterWindow
 
     signal wifiMenuRequested()
+    signal bluetoothMenuRequested()
     signal powerMenuRequested()
 
     implicitWidth: 400
@@ -189,6 +190,77 @@ Rectangle {
                                 Network.setWifiEnabled(!Network.wifiEnabled)
                         } else {
                             controlCenterWindow.wifiMenuRequested()
+                        }
+                    }
+                }
+            }
+
+            Rectangle {
+                id: bluetoothCard
+
+                Layout.fillWidth: true
+                implicitHeight: 56
+                radius: Appearance.radius
+                color: Bluetooth.connectedDevices.length > 0 ? Appearance.accent : Appearance.backgroundRaised
+                border.color: Bluetooth.connectedDevices.length > 0 ? Appearance.accent : Appearance.borderSubtle
+                border.width: 1
+
+                RowLayout {
+                    anchors.fill: parent
+                    anchors.leftMargin: Appearance.margin
+                    anchors.rightMargin: Appearance.margin
+                    spacing: Appearance.margin
+
+                    Text {
+                        text: Icons.bluetoothStatusIcon
+                        color: Bluetooth.connectedDevices.length > 0 ? Appearance.accentForeground : Appearance.muted
+                        font.family: Icons.font
+                        font.pixelSize: Appearance.fontSize
+                    }
+
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 0
+
+                        Text {
+                            text: "Bluetooth"
+                            color: Bluetooth.connectedDevices.length > 0 ? Appearance.accentForeground : Appearance.foreground
+                            font.family: Appearance.fontFamily
+                            font.pixelSize: Appearance.fontSize
+                            elide: Text.ElideRight
+                            Layout.fillWidth: true
+                        }
+
+                        Text {
+                            text: !Bluetooth.available ? "Unavailable"
+                                : Bluetooth.connectedDevices.length > 0
+                                    ? `${Bluetooth.connectedDevices.length} connected`
+                                    : Bluetooth.enabled ? "Not connected" : "Off"
+                            color: Bluetooth.connectedDevices.length > 0 ? Appearance.accentForeground : Appearance.muted
+                            font.family: Appearance.fontFamily
+                            font.pixelSize: Appearance.smallFontSize
+                        }
+                    }
+
+                    Text {
+                        text: Icons.caretRight
+                        color: Bluetooth.connectedDevices.length > 0 ? Appearance.accentForeground : Appearance.muted
+                        font.family: Icons.font
+                        font.pixelSize: Appearance.fontSize
+                    }
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    acceptedButtons: Qt.LeftButton | Qt.RightButton
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: (mouse) => {
+                        if (mouse.button === Qt.RightButton) {
+                            if (Bluetooth.available && !Bluetooth.busy)
+                                Bluetooth.toggleBluetooth();
+                        } else {
+                            controlCenterWindow.bluetoothMenuRequested();
                         }
                     }
                 }
