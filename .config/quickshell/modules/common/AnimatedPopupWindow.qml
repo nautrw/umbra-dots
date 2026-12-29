@@ -28,12 +28,20 @@ PopupWindow {
             return
 
         popupOpen = false
-        visible = false
-        closeFinished()
+        if (!contentPositionAnimation.running && animatedContent.y === -animatedContent.height)
+            finishClose()
     }
 
     function closeImmediately() {
         popupOpen = false
+        visible = false
+        closeFinished()
+    }
+
+    function finishClose() {
+        if (popupOpen || !visible)
+            return
+
         visible = false
         closeFinished()
     }
@@ -55,8 +63,15 @@ PopupWindow {
 
         Behavior on y {
             NumberAnimation {
+                id: contentPositionAnimation
+
                 duration: Appearance.transitionDuration
                 easing.type: Easing.OutCubic
+
+                onRunningChanged: {
+                    if (!running && !root.popupOpen && root.visible)
+                        root.finishClose()
+                }
             }
         }
     }
