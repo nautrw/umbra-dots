@@ -59,6 +59,14 @@ Item {
             }
 
             Text {
+                text: Icons.webcam
+                color: Appearance.green
+                font.family: Icons.font
+                font.pixelSize: Appearance.fontSize
+                visible: SystemInfo.webcamInUse
+            }
+
+            Text {
                 text: Icons.idleInhibitorIcon
                 color: Appearance.foreground
                 font.family: Icons.font

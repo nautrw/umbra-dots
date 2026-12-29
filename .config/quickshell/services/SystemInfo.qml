@@ -18,6 +18,8 @@ Singleton {
     property bool cpuUsageReady: false
     property bool diagnosticsAvailable: false
     property string diagnosticsError: ""
+    property bool webcamInUse: false
+    property bool webcamDetectionFailed: false
 
     function refreshDiagnostics() {
         memoryFile.reload();
@@ -82,7 +84,15 @@ Singleton {
             : `${(kibibytes / 1024).toFixed(0)} MiB`;
     }
 
-    Component.onCompleted: refreshDiagnostics()
+    function refreshWebcamUsage() {
+        if (!webcamProcess.running)
+            webcamProcess.running = true;
+    }
+
+    Component.onCompleted: {
+        refreshDiagnostics();
+        refreshWebcamUsage();
+    }
 
     SystemClock {
         id: systemClock
@@ -93,7 +103,10 @@ Singleton {
         interval: 2000
         repeat: true
         running: true
-        onTriggered: root.refreshDiagnostics()
+        onTriggered: {
+            root.refreshDiagnostics();
+            root.refreshWebcamUsage();
+        }
     }
 
     FileView {
@@ -145,6 +158,44 @@ Singleton {
             onRead: (line) => {
                 if (line.trim())
                     root.diagnosticsError = line.trim();
+            }
+        }
+    }
+
+    Process {
+        id: webcamProcess
+
+        command: ["sh", "-c", `
+if ! command -v fuser >/dev/null 2>&1; then exit 127; fi
+used=0
+for device in /dev/video*; do
+    [ -e "$device" ] || continue
+    if fuser -s "$device" >/dev/null 2>&1; then
+        used=1
+        break
+    fi
+done
+printf '%s\\n' "$used"
+`]
+        onExited: (exitCode) => {
+            if (exitCode !== 0) {
+                root.webcamInUse = false;
+                if (!root.webcamDetectionFailed)
+                    console.warn("Could not detect webcam use; check that fuser is installed.");
+                root.webcamDetectionFailed = true;
+            } else {
+                root.webcamDetectionFailed = false;
+            }
+        }
+
+        stdout: SplitParser {
+            splitMarker: "\n"
+            onRead: (line) => {
+                const result = line.trim();
+                if (result === "1")
+                    root.webcamInUse = true;
+                else if (result === "0")
+                    root.webcamInUse = false;
             }
         }
     }
