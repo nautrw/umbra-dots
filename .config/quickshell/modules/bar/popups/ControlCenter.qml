@@ -266,6 +266,137 @@ Rectangle {
                 }
             }
 
+RowLayout {
+                Layout.fillWidth: true
+                spacing: Appearance.margin
+
+                Repeater {
+                    model: [
+                        {
+                            "name": "CPU",
+                            "value": SystemInfo.cpuUsage,
+                            "details": SystemInfo.diagnosticsAvailable
+                                ? `${SystemInfo.cpuCores} logical cores`
+                                : SystemInfo.diagnosticsError || "Reading diagnostics..."
+                        },
+                        {
+                            "name": "RAM",
+                            "value": SystemInfo.diagnosticsAvailable && SystemInfo.memoryTotal > 0
+                                ? Math.round(SystemInfo.memoryUsed * 100 / SystemInfo.memoryTotal)
+                                : 0,
+                            "details": SystemInfo.diagnosticsAvailable
+                                ? `Used ${SystemInfo.formatSize(SystemInfo.memoryUsed)} of ${SystemInfo.formatSize(SystemInfo.memoryTotal)}\nAvailable ${SystemInfo.formatSize(SystemInfo.memoryTotal - SystemInfo.memoryUsed)}`
+                                : SystemInfo.diagnosticsError || "Reading diagnostics..."
+                        },
+                        {
+                            "name": "Disk",
+                            "value": SystemInfo.diagnosticsAvailable && SystemInfo.diskTotal > 0
+                                ? Math.round(SystemInfo.diskUsed * 100 / SystemInfo.diskTotal)
+                                : 0,
+                            "details": SystemInfo.diagnosticsAvailable
+                                ? `Root filesystem\nUsed ${SystemInfo.formatSize(SystemInfo.diskUsed)} of ${SystemInfo.formatSize(SystemInfo.diskTotal)}\nFree ${SystemInfo.formatSize(SystemInfo.diskTotal - SystemInfo.diskUsed)}`
+                                : SystemInfo.diagnosticsError || "Reading diagnostics..."
+                        }
+                    ]
+
+                    delegate: Rectangle {
+                        required property var modelData
+
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 1
+                        implicitHeight: 104
+                        radius: Appearance.radius
+                        color: Appearance.backgroundRaised
+                        border.color: Appearance.borderSubtle
+                        border.width: 1
+
+                        ColumnLayout {
+                            anchors.centerIn: parent
+                            spacing: 4
+
+                            Item {
+                                Layout.alignment: Qt.AlignHCenter
+                                implicitWidth: 56
+                                implicitHeight: 56
+
+                                Canvas {
+                                    id: gaugeCanvas
+
+                                    property int usagePercent: modelData.value
+
+                                    anchors.fill: parent
+                                    onUsagePercentChanged: requestPaint()
+                                    onPaint: {
+                                        const context = getContext("2d");
+                                        const center = width / 2;
+                                        const radius = center - 4;
+
+                                        context.clearRect(0, 0, width, height);
+                                        context.lineWidth = 4;
+                                        context.lineCap = "round";
+                                        context.beginPath();
+                                        context.strokeStyle = Appearance.borderSubtle;
+                                        context.arc(center, center, radius, 0, 2 * Math.PI);
+                                        context.stroke();
+
+                                        context.beginPath();
+                                        context.strokeStyle = Appearance.accent;
+                                        context.arc(center, center, radius, -Math.PI / 2,
+                                            -Math.PI / 2 + 2 * Math.PI * Math.max(0, Math.min(100, usagePercent)) / 100);
+                                        context.stroke();
+                                    }
+                                }
+
+                                Text {
+                                    anchors.centerIn: parent
+                                    text: SystemInfo.diagnosticsAvailable ? `${modelData.value}%` : "--"
+                                    color: Appearance.foreground
+                                    font.family: Appearance.fontFamily
+                                    font.pixelSize: Appearance.smallFontSize
+                                }
+                            }
+
+                            Text {
+                                Layout.alignment: Qt.AlignHCenter
+                                text: modelData.name
+                                color: Appearance.foreground
+                                font.family: Appearance.fontFamily
+                                font.pixelSize: Appearance.smallFontSize
+                            }
+                        }
+
+                        MouseArea {
+                            id: diagnosticsMouseArea
+
+                            anchors.fill: parent
+                            hoverEnabled: true
+
+                            ToolTip {
+                                visible: diagnosticsMouseArea.containsMouse
+                                text: modelData.details
+                                delay: 500
+
+                                contentItem: Text {
+                                    text: modelData.details
+                                    font.family: Appearance.fontFamily
+                                    font.pixelSize: Appearance.smallFontSize
+                                    color: Appearance.foreground
+                                }
+
+                                background: Rectangle {
+                                    color: Appearance.backgroundRaised
+                                    border.color: Appearance.borderSubtle
+                                    border.width: 1
+                                    radius: Appearance.radius
+                                }
+
+                                padding: Appearance.margin
+                            }
+                        }
+                    }
+                }
+            }
+
         }
 
     }
