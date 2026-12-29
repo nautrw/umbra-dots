@@ -55,7 +55,7 @@ Item {
                 color: Appearance.foreground
                 font.family: Icons.font
                 font.pixelSize: Appearance.fontSize
-                visible: Bluetooth.connectedDevices.length > 0
+                visible: Bluetooth.enabled
             }
 
             Text {
