@@ -46,10 +46,24 @@ AnimatedPopupWindow {
             // Album artwork
             Item {
                 id: artSection
-                visible: !!MprisController.activeTrack?.artUrl
 
                 Layout.preferredWidth: root.contentHeight - Appearance.margin * 2
                 Layout.preferredHeight: root.contentHeight - Appearance.margin * 2
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: Appearance.radius
+                    color: Appearance.backgroundRaised
+                    visible: !MprisController.activeTrack?.artUrl
+                        || artImage.status !== Image.Ready
+
+                    BusyIndicator {
+                        anchors.centerIn: parent
+                        running: !!MprisController.activeTrack?.artUrl
+                            && artImage.status === Image.Loading
+                        visible: running
+                    }
+                }
 
                 Image {
                     id: artImage
@@ -63,7 +77,7 @@ AnimatedPopupWindow {
                     fillMode: Image.PreserveAspectCrop
                     asynchronous: true
                     smooth: true
-                    cache: false
+                    cache: true
                     visible: false
                 }
 
@@ -83,7 +97,8 @@ AnimatedPopupWindow {
                     maskEnabled: true
                     maskThresholdMin: 0.5
                     maskSpreadAtMin: 1
-                    visible: artImage.status === Image.Ready
+                    visible: !!MprisController.activeTrack?.artUrl
+                        && artImage.status === Image.Ready
                         && MprisController.activePlayer !== null
 
                     maskSource: ShaderEffectSource {
